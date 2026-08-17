@@ -1,0 +1,3583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>A Little Secret ♡</title>
+
+<style>
+
+     .hidden {
+    display: none !important;
+}
+ 
+      
+/* =========================================
+   BASIC RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+
+    overflow: hidden;
+
+    font-family:
+        "Trebuchet MS",
+        "Segoe UI",
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 20% 15%,
+            rgba(255,255,255,0.9),
+            transparent 24%
+        ),
+
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(255,220,245,0.8),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #f8c8dc,
+            #d9c2f0,
+            #f7d5e6
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    color: #8d315d;
+}
+
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.glow {
+
+    position: fixed;
+
+    width: 430px;
+    height: 430px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.28);
+
+    filter: blur(90px);
+
+    top: -150px;
+    left: -120px;
+
+    pointer-events: none;
+
+    animation:
+        glowMove 9s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+
+    0% {
+        transform: translate(0,0);
+    }
+
+    100% {
+        transform: translate(280px,180px);
+    }
+}
+
+
+/* =========================================
+   SECOND GLOW
+========================================= */
+
+.glow2 {
+
+    position: fixed;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,170,215,0.22);
+
+    filter: blur(100px);
+
+    right: -130px;
+    bottom: -100px;
+
+    pointer-events: none;
+
+    animation:
+        glowMove2 11s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove2 {
+
+    0% {
+        transform: translate(0,0);
+    }
+
+    100% {
+        transform: translate(-180px,-140px);
+    }
+}
+
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.particle {
+
+    position: fixed;
+
+    color:
+        rgba(255,255,255,0.9);
+
+    pointer-events: none;
+
+    font-size: 17px;
+
+    z-index: 1;
+
+    animation:
+        floatUp linear infinite;
+}
+
+@keyframes floatUp {
+
+    0% {
+
+        transform:
+            translateY(110vh)
+            rotate(0deg)
+            scale(0.7);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(-20vh)
+            rotate(360deg)
+            scale(1.2);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   MAIN SCENE
+========================================= */
+
+.scene {
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    position: absolute;
+
+    inset: 0;
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+    z-index: 5;
+}
+
+
+/* =========================================
+   PASSWORD CARD
+========================================= */
+
+.card {
+
+    width: min(92%, 560px);
+
+    padding:
+        55px
+        42px
+        42px;
+
+    background:
+        rgba(255,240,248,0.48);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.78);
+
+    border-radius: 32px;
+
+    backdrop-filter:
+        blur(25px);
+
+    -webkit-backdrop-filter:
+        blur(25px);
+
+    box-shadow:
+
+        0 30px 80px
+        rgba(125,63,104,0.25),
+
+        inset 0 0 40px
+        rgba(255,255,255,0.25);
+
+    text-align: center;
+
+    position: relative;
+
+    animation:
+        cardAppear 1.3s ease forwards;
+}
+
+@keyframes cardAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(45px)
+            scale(0.94);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================
+   LITTLE TOP LINE
+========================================= */
+
+.top-line {
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    color:
+        rgba(141,49,93,0.65);
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   HEART LOCK
+========================================= */
+
+.lock {
+
+    width: 76px;
+    height: 76px;
+
+    margin:
+        -92px
+        auto
+        25px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 31px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffafd0,
+            #df4e91
+        );
+
+    border:
+        3px solid
+        rgba(255,255,255,0.85);
+
+    box-shadow:
+
+        0 10px 30px
+        rgba(204,62,126,0.35),
+
+        0 0 30px
+        rgba(255,160,210,0.6);
+
+    animation:
+        lockFloat 3s ease-in-out infinite;
+}
+
+@keyframes lockFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+        transform:
+            translateY(-8px)
+            rotate(3deg);
+    }
+}
+  
+  /* =========================================
+   INTRO
+========================================= */
+
+.intro {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 22px;
+
+    font-style: italic;
+
+    color: #a33e70;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+h1 {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(42px, 10vw, 62px);
+
+    line-height: 0.95;
+
+    font-weight: 600;
+
+    color: #8d315d;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 3px 15px
+        rgba(255,255,255,0.7);
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.description {
+
+    color: #8d5470;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    max-width: 400px;
+
+    margin:
+        0 auto
+        28px;
+}
+
+
+/* =========================================
+   NAME
+========================================= */
+
+.name {
+
+    display: inline-block;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 25px;
+
+    font-style: italic;
+
+    color: #c33f78;
+
+    margin-bottom: 24px;
+
+    position: relative;
+}
+
+.name::after {
+
+    content: "♡";
+
+    margin-left: 7px;
+
+    animation:
+        heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+
+/* =========================================
+   PASSWORD LABEL
+========================================= */
+
+.password-label {
+
+    display: block;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: #a45478;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   PASSWORD INPUT
+========================================= */
+
+.password-box {
+
+    width: 100%;
+
+    max-width: 320px;
+
+    height: 58px;
+
+    margin:
+        0 auto
+        18px;
+
+    border-radius: 18px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.85);
+
+    background:
+        rgba(255,255,255,0.42);
+
+    box-shadow:
+        inset 0 2px 8px
+        rgba(160,70,120,0.08),
+
+        0 8px 25px
+        rgba(140,60,110,0.10);
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 18px;
+}
+
+.password-box input {
+
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    text-align: center;
+
+    font-size: 25px;
+
+    letter-spacing: 9px;
+
+    color: #8d315d;
+
+    font-weight: 600;
+}
+
+.password-box input::placeholder {
+
+    color:
+        rgba(141,49,93,0.35);
+
+    letter-spacing: 4px;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   ENTER BUTTON
+========================================= */
+
+.enter-btn {
+
+    border: none;
+
+    outline: none;
+
+    cursor: pointer;
+
+    min-width: 190px;
+
+    height: 52px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #df6fa0,
+            #b84d7f
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    box-shadow:
+
+        0 12px 25px
+        rgba(174,58,112,0.30);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.enter-btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 17px 30px
+        rgba(174,58,112,0.38);
+}
+
+.enter-btn:active {
+
+    transform:
+        scale(0.96);
+}
+
+
+/* =========================================
+   LITTLE HINT
+========================================= */
+
+.hint {
+
+    margin-top: 17px;
+
+    font-size: 11px;
+
+    color:
+        rgba(141,49,93,0.55);
+
+    letter-spacing: 1px;
+}
+
+      /* =========================================
+   WRONG PASSWORD SCENE
+========================================= */
+
+#errorScene {
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform:
+        scale(1.08);
+
+    background:
+
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(255,255,255,0.85),
+            transparent 25%
+        ),
+
+        linear-gradient(
+            145deg,
+            #f7c4da,
+            #e4c7f2,
+            #f9d9e9
+        );
+
+    z-index: 50;
+
+    flex-direction: column;
+
+    text-align: center;
+
+    padding: 25px;
+
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#errorScene.show {
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform:
+        scale(1);
+}
+
+
+    background:
+
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(255,255,255,0.85),
+            transparent 25%
+        ),
+
+        linear-gradient(
+            145deg,
+            #f7c4da,
+            #e4c7f2,
+            #f9d9e9
+        );
+
+    z-index: 50;
+
+    flex-direction: column;
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+#errorScene.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        scale(1);
+}
+  
+  /* =========================================
+   BUNNY AREA
+========================================= */
+
+.bunny-area {
+
+    width: 210px;
+    height: 220px;
+
+    position: relative;
+
+    margin-bottom: 15px;
+
+    animation:
+        bunnyFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes bunnyFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-10px);
+    }
+}
+
+
+/* =========================================
+   BUNNY BODY
+========================================= */
+
+.bunny-body {
+
+    position: absolute;
+
+    width: 130px;
+    height: 120px;
+
+    left: 40px;
+    top: 75px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffaff,
+            #f8e9f4
+        );
+
+    border-radius:
+        48%
+        48%
+        42%
+        42%;
+
+    box-shadow:
+        0 15px 30px
+        rgba(130,70,120,0.15);
+}
+
+
+/* =========================================
+   BUNNY HEAD
+========================================= */
+
+.bunny-head {
+
+    position: absolute;
+
+    width: 125px;
+    height: 110px;
+
+    left: 42px;
+    top: 38px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f8eaf5
+        );
+
+    border-radius:
+        50%;
+
+    box-shadow:
+        0 12px 25px
+        rgba(130,70,120,0.13);
+
+    z-index: 3;
+}
+
+
+/* =========================================
+   BUNNY EARS
+========================================= */
+
+.ear {
+
+    position: absolute;
+
+    width: 42px;
+    height: 95px;
+
+    top: -58px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff,
+            #f8eaf5
+        );
+
+    border-radius:
+        50%;
+
+    z-index: 1;
+
+    transform-origin:
+        bottom center;
+}
+
+.ear::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 20px;
+    height: 70px;
+
+    left: 11px;
+    top: 12px;
+
+    border-radius: 50%;
+
+    background:
+        #f3b5d0;
+}
+
+.ear.left {
+
+    left: 18px;
+
+    transform:
+        rotate(-13deg);
+}
+
+.ear.right {
+
+    right: 18px;
+
+    transform:
+        rotate(13deg);
+}
+
+
+/* =========================================
+   BUNNY EYES
+========================================= */
+
+.eye {
+
+    position: absolute;
+
+    width: 11px;
+    height: 14px;
+
+    top: 43px;
+
+    background:
+        #693450;
+
+    border-radius: 50%;
+
+    animation:
+        blink 4s infinite;
+}
+
+.eye.left {
+    left: 34px;
+}
+
+.eye.right {
+    right: 34px;
+}
+
+@keyframes blink {
+
+    0%,
+    92%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(0.1);
+    }
+}
+
+
+/* =========================================
+   BUNNY CHEEKS
+========================================= */
+
+.cheek {
+
+    position: absolute;
+
+    width: 24px;
+    height: 12px;
+
+    top: 65px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(244,145,183,0.45);
+
+    filter: blur(1px);
+}
+
+.cheek.left {
+    left: 15px;
+}
+
+.cheek.right {
+    right: 15px;
+}
+
+
+/* =========================================
+   BUNNY NOSE
+========================================= */
+
+.nose {
+
+    position: absolute;
+
+    width: 10px;
+    height: 8px;
+
+    left: 58px;
+    top: 65px;
+
+    background:
+        #d96b9b;
+
+    border-radius:
+        50% 50% 60% 60%;
+
+    z-index: 4;
+}
+
+
+/* =========================================
+   BUNNY MOUTH
+========================================= */
+
+.mouth {
+
+    position: absolute;
+
+    left: 52px;
+    top: 72px;
+
+    width: 22px;
+    height: 10px;
+
+    border-bottom:
+        2px solid
+        #9e4b6d;
+
+    border-radius:
+        0 0 50% 50%;
+
+    z-index: 4;
+}
+
+
+/* =========================================
+   BUNNY PAWS
+========================================= */
+
+.paw {
+
+    position: absolute;
+
+    width: 42px;
+    height: 58px;
+
+    background:
+        #fffafc;
+
+    border-radius:
+        50%;
+
+    top: 130px;
+
+    z-index: 5;
+
+    box-shadow:
+        0 5px 12px
+        rgba(120,60,110,0.10);
+}
+
+.paw.left {
+
+    left: 25px;
+
+    transform:
+        rotate(25deg);
+}
+
+.paw.right {
+
+    right: 25px;
+
+    transform:
+        rotate(-25deg);
+}
+
+
+/* =========================================
+   ERROR TITLE
+========================================= */
+
+.error-title {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(30px, 8vw, 45px);
+
+    color:
+        #9b3d69;
+
+    margin-bottom: 10px;
+
+    animation:
+        textAppear 1s ease 0.3s both;
+}
+
+
+/* =========================================
+   ERROR TEXT
+========================================= */
+
+.error-text {
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    color:
+        #82516d;
+
+    max-width: 340px;
+
+    margin-bottom: 22px;
+
+    animation:
+        textAppear 1s ease 0.5s both;
+}
+
+@keyframes textAppear {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0);
+    }
+}
+  
+  /* =========================================
+   TRY AGAIN BUTTON
+========================================= */
+
+.try-btn {
+
+    border: none;
+
+    cursor: pointer;
+
+    padding:
+        13px
+        27px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,0.62);
+
+    color:
+        #9b3d69;
+
+    font-weight: 600;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.9);
+
+    box-shadow:
+        0 10px 25px
+        rgba(120,60,110,0.12);
+
+    transition:
+        transform 0.25s ease;
+}
+
+.try-btn:hover {
+
+    transform:
+        translateY(-3px);
+}
+
+
+/* =========================================
+   OPEN YOUR SURPRISE BUTTON
+========================================= */
+
+.surprise-btn {
+    margin-top: 30px;
+
+    padding: 17px 34px;
+
+    border: none;
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e95b9c,
+            #d83d82
+        );
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 30px rgba(210,58,125,.28);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.surprise-btn:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 18px 38px rgba(210,58,125,.38);
+}
+
+.surprise-btn:active {
+    transform: scale(.96);
+}
+
+
+/* =========================================
+   SUCCESS SCREEN (Added styles)
+========================================= */
+
+#successScene {
+    flex-direction: column;
+    text-align: center;
+    background: radial-gradient(circle at 50% 45%, rgba(255,220,240,.9), transparent 40%), linear-gradient(135deg, #f7c4da, #e4c7f2, #f9d9e9);
+    z-index: 40;
+}
+
+.success-heart {
+    font-size: 60px;
+    color: #df4e91;
+    margin-bottom: 15px;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+.success-title {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 7vw, 45px);
+    color: #8d315d;
+    margin-bottom: 10px;
+}
+
+.success-text {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #a33e70;
+}
+
+
+/* =========================================
+   SCENE 2
+========================================= */
+
+#scene2 {
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(255,220,240,.8),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #f4e8f5,
+            #eadcf1,
+            #f8e9ef,
+            #e7d9ef
+        );
+
+    z-index: 45;
+}
+
+.scene2-content {
+    width: 90%;
+    max-width: 650px;
+
+    text-align: center;
+}
+
+.scene2-text {
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    transition:
+        opacity 1.3s ease,
+        transform 1.3s ease;
+
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 30px;
+    line-height: 1.45;
+
+    color: #6b4865;
+}
+
+.scene2-text.show {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+.scene2-special {
+    font-size: 42px;
+
+    color: #7d526f;
+
+    text-shadow:
+        0 0 22px
+        rgba(160,100,150,.28);
+}
+
+.scene2-name {
+    display: block;
+
+    margin-top: 12px;
+
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-size: 62px;
+
+    font-weight: 600;
+
+    letter-spacing: 7px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8d5c7d,
+            #d4a85d,
+            #9d668a
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.scene2-yes {
+    display: block;
+
+    margin-top: 12px;
+
+    font-size: 27px;
+
+    font-style: italic;
+}
+
+.continue-btn {
+    opacity: 0;
+
+    transform:
+        translateY(15px);
+
+    pointer-events: none;
+
+    margin-top: 40px;
+
+    padding: 14px 32px;
+
+    border: 1px solid
+        rgba(130,88,125,.35);
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,255,255,.35);
+
+    backdrop-filter:
+        blur(10px);
+
+    color: #684b67;
+
+    font-family:
+        'Poppins',
+        sans-serif;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease,
+        box-shadow .4s ease;
+}
+
+.continue-btn.show {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+
+    pointer-events: auto;
+}
+
+.continue-btn:hover {
+    box-shadow:
+        0 0 25px
+        rgba(160,100,150,.3);
+}
+
+
+/* =========================================
+   SCENE 3 — BALLOONS
+========================================= */
+
+#scene3 {
+    background:
+        radial-gradient(
+            circle at 50% 25%,
+            rgba(255,255,255,.75),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f8d9ea,
+            #dfd2f3,
+            #f8ddea
+        );
+
+    z-index: 50;
+
+    overflow: hidden;
+}
+
+.balloon-content {
+    width: 94%;
+    max-width: 650px;
+
+    text-align: center;
+}
+
+.balloon-intro h2 {
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-size:
+        clamp(35px, 8vw, 52px);
+
+    color: #81315b;
+
+    margin-bottom: 12px;
+}
+
+.balloon-intro p {
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 24px;
+
+    font-style: italic;
+
+    color: #8f5876;
+
+    margin-bottom: 12px;
+}
+
+.balloon-sparkle {
+    color: white;
+
+    font-size: 25px;
+
+    text-shadow:
+        0 0 15px white;
+}
+
+
+/* =========================================
+   BALLOONS AREA
+========================================= */
+
+.balloons {
+    position: relative;
+
+    width: 100%;
+    height: 390px;
+
+    margin-top: 10px;
+}
+
+.balloon {
+    position: absolute;
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 72px;
+
+    cursor: pointer;
+
+    padding: 0;
+
+    filter:
+        drop-shadow(
+            0 10px 12px
+            rgba(100,60,100,.16)
+        );
+
+    transition:
+        transform .25s ease,
+        opacity .35s ease;
+    
+    animation:
+        balloonFloat
+        3s ease-in-out
+        infinite;
+}
+
+.balloon:hover {
+    transform:
+        scale(1.12);
+}
+
+.balloon:active {
+    transform:
+        scale(.92);
+}
+
+
+/* positions */
+
+.balloon-1 {
+    left: 5%;
+    top: 20px;
+    animation-delay: 0s;
+}
+
+.balloon-2 {
+    left: 28%;
+    top: 0;
+    animation-delay: .6s;
+}
+
+.balloon-3 {
+    right: 8%;
+    top: 35px;
+    animation-delay: 1s;
+}
+
+.balloon-4 {
+    left: 12%;
+    top: 160px;
+    animation-delay: 1.4s;
+}
+
+.balloon-5 {
+    left: 45%;
+    top: 130px;
+    animation-delay: .3s;
+}
+
+.balloon-6 {
+    right: 12%;
+    top: 175px;
+    animation-delay: 1.8s;
+}
+
+.balloon-7 {
+    left: 28%;
+    top: 270px;
+    animation-delay: 2.2s;
+}
+
+.balloon-8 {
+    right: 30%;
+    top: 275px;
+    animation-delay: 1.2s;
+}
+
+
+/* floating */
+
+@keyframes balloonFloat {
+
+    0%,100% {
+        transform:
+            translateY(0)
+            rotate(-3deg);
+    }
+
+    50% {
+        transform:
+            translateY(-18px)
+            rotate(3deg);
+    }
+}
+
+
+/* =========================================
+   POP ANIMATION
+========================================= */
+
+.balloon.pop {
+    animation:
+        balloonPop
+        .45s
+        ease forwards;
+}
+
+@keyframes balloonPop {
+
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    45% {
+        transform:
+            scale(1.35);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            scale(0);
+    }
+}
+
+  /* =========================================
+   COUNTER
+========================================= */
+
+.balloon-counter {
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 23px;
+
+    font-style: italic;
+
+    color: #8b5574;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   BALLOON NEXT BUTTON
+========================================= */
+
+.balloon-next {
+    opacity: 0;
+
+    pointer-events: none;
+
+    margin-top: 20px;
+
+    padding: 15px 34px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e95b9c,
+            #d83d82
+        );
+
+    color: white;
+
+    font-family:
+        'Poppins',
+        sans-serif;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 30px
+        rgba(210,58,125,.28);
+
+    transition:
+        opacity .8s ease,
+        transform .3s ease;
+}
+
+.balloon-next.show {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+.balloon-next:hover {
+    transform:
+        translateY(-3px);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:600px) {
+
+    .scene2-text {
+        font-size: 25px;
+    }
+
+    .scene2-special {
+        font-size: 34px;
+    }
+
+    .scene2-name {
+        font-size: 47px;
+        letter-spacing: 5px;
+    }
+
+    .scene2-yes {
+        font-size: 24px;
+    }
+
+    .balloons {
+        height: 360px;
+    }
+
+    .balloon {
+        font-size: 58px;
+    }
+
+    .balloon-1 {
+        left: 2%;
+    }
+
+    .balloon-3 {
+        right: 2%;
+    }
+
+    .balloon-4 {
+        left: 5%;
+    }
+
+    .balloon-6 {
+        right: 5%;
+    }
+}
+/* Scene 4: Dark Luxury & Dreamy Vibe */
+#scene-4 {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: linear-gradient(135deg, #0a0118, #1a0b2e, #000000) !important;
+    overflow: hidden !important;
+    z-index: 99999 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: column !important;
+    font-family: 'Poppins', sans-serif;
+}
+
+#scene-4.active-scene {
+    display: flex !important;
+}
+
+#birthday-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.birthday-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cake-wrapper {
+    position: relative;
+    animation: cakeZoomIn 2s ease-out forwards;
+    transform: scale(0.8);
+    opacity: 0;
+}
+
+@keyframes cakeZoomIn {
+    0% { transform: scale(0.5); opacity: 0; filter: blur(10px); }
+    100% { transform: scale(1); opacity: 1; filter: blur(0); }
+}
+
+.glowing-ring {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 25px rgba(255, 192, 203, 0.6);
+    animation: ringPulse 3s infinite alternate;
+}
+
+@keyframes ringPulse {
+    0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+}
+
+.floating-hearts span {
+    position: absolute;
+    font-size: 16px;
+    animation: floatUpHearts 4s infinite ease-in-out;
+}
+.floating-hearts span:nth-child(1) { top: -20px; left: -30px; animation-delay: 0s; }
+.floating-hearts span:nth-child(2) { top: -40px; right: -25px; animation-delay: 1.5s; }
+.floating-hearts span:nth-child(3) { top: 20px; left: -50px; animation-delay: 3s; }
+
+@keyframes floatUpHearts {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; }
+    50% { transform: translateY(-15px) scale(1.2); opacity: 1; }
+}
+
+.luxury-cake {
+    position: relative;
+    width: 140px;
+    height: 110px;
+    margin: 20px auto;
+}
+
+.cake-tier {
+    background: linear-gradient(90deg, #ffb6c1, #ff69b4, #ffb6c1);
+    border-radius: 10px;
+    position: absolute;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+}
+
+.bottom-tier {
+    width: 140px;
+    height: 60px;
+    bottom: 0;
+    left: 0;
+    border: 2px solid #ffd700;
+}
+
+.top-tier {
+    width: 100px;
+    height: 45px;
+    bottom: 60px;
+    left: 20px;
+    border: 2px solid #ffd700;
+}
+
+.candles-container {
+    position: absolute;
+    top: -30px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.candle {
+    width: 8px;
+    height: 30px;
+    background: linear-gradient(#fff, #add8e6);
+    border-radius: 3px;
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    top: -12px;
+    left: -2px;
+    width: 12px;
+    height: 16px;
+    background: radial-gradient(circle, #fffa65 0%, #ff4d4d 100%);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 10px #ff4d4d, 0 0 20px #fffa65;
+    animation: flicker 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+    100% { transform: scale(1.15) rotate(2deg); opacity: 1; }
+}
+
+.birthday-text-box {
+    margin-top: 25px;
+}
+
+.main-bday-title {
+    color: #ffd700;
+    font-size: 26px;
+    font-weight: 600;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    margin-bottom: 8px;
+}
+
+.bday-action-text {
+    color: #ffb6c1;
+    font-size: 16px;
+    letter-spacing: 1px;
+    animation: textBreath 2s infinite ease-in-out;
+}
+
+@keyframes textBreath {
+    0%, 100% { transform: scale(1); opacity: 0.7; text-shadow: 0 0 5px rgba(255,182,193,0.3); }
+    50% { transform: scale(1.08); opacity: 1; text-shadow: 0 0 15px rgba(255,182,193,0.9); }
+}
+
+.hidden-blow-trigger {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+    margin-top: 15px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+.continue-scene-btn {
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 25px;
+    margin-top: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    animation: btnPulse 1.5s infinite alternate;
+}
+
+@keyframes btnPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+}
+
+      /* Scene 5: Luxury & Bunnies Styling */
+#scene-5 {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: linear-gradient(135deg, #0a0118, #1a0b2e, #000000) !important;
+    z-index: 99999 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    font-family: 'Poppins', sans-serif;
+}
+
+#scene-5.active-scene {
+    display: flex !important;
+}
+
+.bunny-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bunny-title {
+    color: #ffd700;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+.bunnies-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+      gap: 25px;
+    margin-bottom: 25px;
+}
+
+/* Bunny Animation & Styling */
+.bunny {
+    font-size: 50px;
+    position: relative;
+    animation: bunnyBounce 2s infinite ease-in-out;
+}
+
+.left-bunny { animation-delay: 0s; transform: rotate(-10deg); }
+.center-bunny { animation-delay: 0.3s; font-size: 65px; z-index: 3; }
+.right-bunny { animation-delay: 0.6s; transform: rotate(10deg); }
+
+@keyframes bunnyBounce {
+    0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+    50% { transform: translateY(-12px) rotate(var(--rot, 0deg)); }
+}
+
+/* Gift Box Styling & Shimmer */
+.gift-box {
+    font-size: 45px;
+    cursor: pointer;
+    margin-top: -10px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.glow-shimmer {
+    animation: giftGlow 2s infinite alternate ease-in-out;
+}
+
+@keyframes giftGlow {
+    0% { filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5)); transform: scale(1); }
+    100% { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.9)); transform: scale(1.08); }
+}
+
+/* Shake Animation when tapped */
+.shake-gift {
+    animation: giftShake 0.5s ease-in-out;
+}
+
+@keyframes giftShake {
+    0%, 100% { transform: rotate(0deg) scale(1.1); }
+    20% { transform: rotate(-15deg) scale(1.15); }
+    40% { transform: rotate(15deg) scale(1.15); }
+    60% { transform: rotate(-10deg) scale(1.1); }
+    80% { transform: rotate(10deg) scale(1.1); }
+}
+
+.bunny-hint {
+    color: #ffb6c1;
+    font-size: 15px;
+    letter-spacing: 1px;
+    animation: hintPulse 1.5s infinite alternate;
+}
+
+@keyframes hintPulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+      /* Scene 6 Styling */
+#scene-6 {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: linear-gradient(135deg, #090215, #150529, #000000) !important;
+    z-index: 99999 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    font-family: 'Poppins', sans-serif;
+    padding: 20px;
+}
+
+#scene-6.active-scene {
+    display: flex !important;
+}
+
+.letter-content-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Envelope Styling */
+.envelope-container {
+    text-align: center;
+    cursor: pointer;
+    animation: floatEnvelope 2s infinite ease-in-out;
+}
+
+.envelope-hint {
+    color: #ffb6c1;
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+}
+
+.envelope {
+    width: 220px;
+    height: 140px;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    position: relative;
+    margin: 0 auto 15px auto;
+    border-radius: 8px;
+    box-shadow: 0 0 25px rgba(255, 117, 140, 0.6);
+}
+
+.heart-seal {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    z-index: 5;
+    animation: sealGlow 1.5s infinite alternate;
+}
+
+@keyframes sealGlow {
+    0% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 5px #fff); }
+    100% { transform: translate(-50%, -50%) scale(1.15); filter: drop-shadow(0 0 15px #ffd700); }
+}
+
+@keyframes floatEnvelope {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.tap-to-open {
+    color: #ffd700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    animation: hintPulse 1.5s infinite alternate;
+}
+
+/* Letter Box Styling */
+.letter-box {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    animation: slideUpLetter 0.8s ease-out forwards;
+}
+
+@keyframes slideUpLetter {
+    0% { transform: translateY(50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.letter-paper {
+    background: #fffdf5;
+    color: #333333;
+    padding: 25px 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+    max-height: 65vh;
+    overflow-y: auto;
+    text-align: left;
+    position: relative;
+    z-index: 2;
+    border: 1px solid #ffd700;
+}
+
+/* Typewriter Text Styling */
+.typewriter-content {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Poppins', sans-serif;
+    color: #2c2c2c;
+}
+
+/* Fairies Animation */
+.fairy {
+    position: absolute;
+    font-size: 28px;
+    z-index: 3;
+    animation: fairyFly 2s infinite ease-in-out;
+}
+
+.left-fairy {
+    top: -30px;
+    left: -15px;
+    animation-delay: 0s;
+}
+
+.right-fairy {
+    top: -30px;
+    right: -15px;
+    animation-delay: 1s;
+}
+
+@keyframes fairyFly {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+      /* Scene 7 Styling */
+#scene-7 {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle, #1a052e, #0a0215, #000000);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#scene-7.active-scene {
+    display: flex;
+}
+
+.memory-display-wrapper {
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.memory-wrapper {
+    position: absolute;
+    width: 80%;
+    max-width: 400px;
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-align: center;
+}
+
+.memory-photo {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+    border: 5px solid #fff;
+    transform: scale(0.8);
+}
+
+.memory-caption {
+    color: #ffd700;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: 500;
+    font-style: italic;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+/* Scene 8 Styling */
+#scene-8 {
+    display: none;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: radial-gradient(circle, #1a052e, #0a0215, #000000) !important;
+    z-index: 99999 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    font-family: 'Poppins', sans-serif;
+    padding: 20px;
+}
+
+#scene-8.active-scene {
+    display: flex !important;
+}
+
+.finale-card-wrapper {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+    animation: finaleAppear 1.5s ease-out forwards;
+}
+
+@keyframes finaleAppear {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.finale-locket {
+    font-size: 45px;
+    margin-bottom: 15px;
+    animation: locketPulse 2s infinite ease-in-out;
+}
+
+@keyframes locketPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #ff758c); }
+    50% { transform: scale(1.15); filter: drop-shadow(0 0 20px #ffd700); }
+}
+
+.finale-text {
+    color: #fffdf5;
+    font-size: 16px;
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.finale-subtext {
+    color: #ffd700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+      
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     BACKGROUND
+========================================= -->
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+
+<!-- =========================================
+     FLOATING PARTICLES
+========================================= -->
+
+<div class="particle"
+     style="left:8%; animation-duration:12s;">
+    ♡
+</div>
+
+<div class="particle"
+     style="left:20%; animation-duration:15s; animation-delay:2s;">
+    ✦
+</div>
+
+<div class="particle"
+     style="left:35%; animation-duration:11s; animation-delay:4s;">
+    ♡
+</div>
+
+<div class="particle"
+     style="left:50%; animation-duration:14s; animation-delay:1s;">
+    ✧
+</div>
+
+<div class="particle"
+     style="left:66%; animation-duration:13s; animation-delay:3s;">
+    ♡
+</div>
+
+<div class="particle"
+     style="left:80%; animation-duration:16s; animation-delay:5s;">
+    ✦
+</div>
+
+<div class="particle"
+     style="left:92%; animation-duration:10s; animation-delay:2s;">
+    ♡
+</div>
+
+
+<!-- =========================================
+     SCENE 1 — PASSWORD
+========================================= -->
+
+<section
+    class="scene"
+    id="passwordScene">
+
+    <div class="card">
+
+        <div class="lock">
+            ♡
+        </div>
+
+        <div class="top-line">
+            A Little Secret
+        </div>
+
+        <div class="intro">
+            Someone special is waiting...
+        </div>
+
+        <p class="description">
+
+            Some beautiful things are meant
+            to be opened slowly...
+            but first, you'll need the secret code.
+
+        </p>
+
+
+        <label
+            class="password-label"
+            for="password">
+
+            Enter the secret code
+
+        </label>
+
+
+        <div class="password-box">
+
+            <input
+                type="password"
+                id="password"
+                maxlength="6"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="••••••">
+
+        </div>
+
+
+        <button
+            class="enter-btn"
+            id="enterBtn"
+            onclick="checkPassword()">
+
+            Enter the Secret ♡
+
+        </button>
+
+
+        <div class="hint">
+            Six little numbers hold the key ✦
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     WRONG PASSWORD — SEPARATE SCREEN
+========================================= -->
+
+<section
+    class="scene"
+    id="errorScene">
+
+
+    <div class="bunny-area">
+
+
+        <!-- Bunny Ears -->
+
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+
+
+        <!-- Bunny Body -->
+
+        <div class="bunny-body"></div>
+
+
+        <!-- Bunny Head -->
+
+        <div class="bunny-head">
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+
+            <div class="cheek left"></div>
+            <div class="cheek right"></div>
+
+            <div class="nose"></div>
+            <div class="mouth"></div>
+
+        </div>
+
+
+        <!-- Bunny Paws -->
+
+        <div class="paw left"></div>
+        <div class="paw right"></div>
+
+    </div>
+
+
+    <h2 class="error-title">
+        Oops! ♡
+    </h2>
+
+
+    <p class="error-text">
+
+        That little bunny says
+        this isn't the right secret code... 🐰
+
+        <br>
+
+        Try again, cutie ✨
+
+    </p>
+
+
+    <button
+        class="try-btn"
+        id="tryBtn"
+        onclick="tryAgain()">
+
+        Try Again ♡
+
+    </button>
+
+</section>
+
+
+<!-- =========================================
+     SUCCESS SCREEN
+========================================= -->
+
+<section
+    class="scene hidden"
+    id="successScene">
+
+    <div class="success-heart">
+        ♡
+    </div>
+
+    <h2 class="success-title">
+        You found it... ♡
+    </h2>
+
+    <p class="success-text">
+        The secret is unlocked ✨
+    </p>
+
+    <button
+        class="surprise-btn"
+        id="surpriseBtn"
+        onclick="openNextScene()">
+        OPEN YOUR SURPRISE ✨
+    </button>
+
+</section>
+
+
+<!-- =========================================
+     SCENE 2 — YOU ACTUALLY MADE IT
+========================================= -->
+
+<section
+    class="scene hidden"
+    id="scene2">
+
+    <div class="scene2-content">
+
+        <div
+            id="scene2Text"
+            class="scene2-text">
+        </div>
+
+        <button
+            id="scene2Continue"
+            class="continue-btn"
+            onclick="openScene3()">
+            Continue →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     SCENE 3 — POP THE BALLOONS
+========================================= -->
+
+<section
+    class="scene hidden"
+    id="scene3">
+
+    <div class="balloon-content">
+
+        <div class="balloon-intro">
+            <span class="balloon-sparkle">✦</span>
+
+            <h2>
+                Pop the Balloons 🎈
+            </h2>
+
+            <p>
+                There are a few little surprises
+                waiting for you...
+            </p>
+
+            <span class="balloon-sparkle">✦</span>
+        </div>
+
+
+        <div
+            class="balloons"
+            id="balloons">
+
+            <button class="balloon balloon-1" onclick="popBalloon(this)">
+                🎈
+            </button>
+
+            <button class="balloon balloon-2" onclick="popBalloon(this)">
+                🎈
+            </button>
+
+            <button class="balloon balloon-3" onclick="popBalloon(this)">
+                🎈
+            </button>
+
+            <button class="balloon balloon-4" onclick="popBalloon(this)">
+                🎈
+            </button>
+
+            <button class="balloon balloon-5" onclick="popBalloon(this)">
+                🎈
+            </button>
+
+            <button class="balloon balloon-6" onclick="popBalloon(this)">
+                🎈
+            </button>
+
+            <button class="balloon balloon-7" onclick="popBalloon(this)">
+                🎈
+            </button>
+
+            <button class="balloon balloon-8" onclick="popBalloon(this)">
+                🎈
+            </button>
+
+        </div>
+
+
+        <p
+            class="balloon-counter"
+            id="balloonCounter">
+            8 little surprises left ♡
+        </p>
+
+
+        <button
+            class="balloon-next"
+            id="balloonNext"
+            onclick="openScene4()">
+            Continue → ✨
+        </button>
+
+    </div>
+      
+      <!-- Scene 4: Cute + Luxury Birthday Moment -->
+<div id="scene-4" class="scene-container">
+    <!-- Background Canvas for Particles & Stars -->
+    <canvas id="birthday-canvas"></canvas>
+
+    <div class="birthday-content">
+        <!-- Cake & Animation Center -->
+        <div class="cake-wrapper" id="cake-wrapper">
+            <div class="glowing-ring"></div>
+            <div class="floating-hearts"><span>💗</span><span>💖</span><span>💗</span></div>
+            
+            <!-- Luxury Cake Structure -->
+            <div class="luxury-cake">
+                <div class="candles-container">
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                </div>
+                <div class="cake-tier top-tier"></div>
+                <div class="cake-tier bottom-tier"></div>
+            </div>
+            <div class="sparkles-container">✨ 🌟 ✨</div>
+        </div>
+
+        <!-- Text Elements with Pulse Animation -->
+        <div class="birthday-text-box">
+    <h2 class="main-bday-title" id="bday-title"></h2> <p class="bday-action-text" id="blow-text">🕯️ Blow the candles ✨</p>
+    
+    <button id="continue-btn" class="continue-scene-btn" style="display: none;">Continue ❤️</button>
+</div>
+
+
+        <!-- Hidden/Interactive trigger for blowing candles -->
+        <button id="blow-btn" class="hidden-blow-trigger">Blow Candles</button>
+    </div>
+</div>
+
+
+</section>
+
+<!-- Scene 5: Three Cute Bunnies & Magic Gift -->
+<div id="scene-5" class="scene-container">
+    <div class="bunny-bg-sparkles"></div>
+    
+    <div class="bunny-content">
+        <h2 class="bunny-title">A Special Surprise For You! 🐰</h2>
+        
+        <div class="bunnies-wrapper">
+            <!-- Left Bunny -->
+            <div class="bunny left-bunny">
+                <div class="bunny-ears"></div>
+                <div class="bunny-face">🐰</div>
+            </div>
+            
+            <!-- Center Bunny with Gift Box -->
+            <div class="bunny center-bunny">
+                <div class="bunny-ears"></div>
+                <div class="bunny-face">🐰</div>
+                
+                <!-- Gift Box -->
+                <div id="gift-box" class="gift-box glow-shimmer">
+                    <div class="gift-lid"></div>
+                    <div class="gift-ribbon"></div>
+                    🎁
+                </div>
+            </div>
+            
+            <!-- Right Bunny -->
+            <div class="bunny right-bunny">
+                <div class="bunny-ears"></div>
+                <div class="bunny-face">🐰</div>
+            </div>
+        </div>
+
+        <p id="bunny-instruction" class="bunny-hint">Tap the gift box to open it! ✨</p>
+        
+        <!-- Continue Button (Hidden until gift opens) -->
+        <button id="scene5-continue-btn" class="continue-scene-btn" style="display: none;">Continue to Next ❤️</button>
+    </div>
+</div>
+
+      <!-- Scene 6: Magical Envelope & Typewriter Birthday Letter -->
+<div id="scene-6" class="scene-container">
+    <div class="envelope-bg-sparkles"></div>
+    
+    <div class="letter-content-wrapper">
+        <!-- Envelope State -->
+        <div id="envelope-box" class="envelope-container">
+            <h3 class="envelope-hint">There’s something special waiting for you… 💌</h3>
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-pocket"></div>
+                <div class="heart-seal">💖</div>
+            </div>
+            <p class="tap-to-open">Tap to open the letter ✨</p>
+        </div>
+
+        <!-- Letter State (Hidden initially) -->
+        <div id="magical-letter" class="letter-box" style="display: none;">
+            <!-- Fairies holding the letter -->
+            <div class="fairy left-fairy">🧚‍♀️✨</div>
+            <div class="fairy right-fairy">🧚‍♀️✨</div>
+            
+            <div class="letter-paper">
+                <div id="typewriter-text" class="typewriter-content"></div>
+                <!-- Final Continue Button (Appears after message is fully typed) -->
+                <button id="scene6-continue-btn" class="continue-scene-btn" style="display: none;">Continue ❤️</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+      <!-- Scene 7: Cinematic Memories -->
+<div id="scene-7" class="scene-container">
+    <div class="memory-bg-sparkles"></div>
+    
+    <div id="memory-display" class="memory-display-wrapper">
+        <!-- Photos yahan JavaScript se aayengi -->
+    </div>
+    
+    <button id="scene7-continue-btn" class="continue-scene-btn" style="display: none;">Continue ❤️</button>
+</div>
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+ <!-- Scene 8: Grand Finale (Eternal Promise) -->
+<div id="scene-8" class="scene-container">
+    <div class="finale-bg-sparkles"></div>
+    
+    <div class="finale-card-wrapper">
+        <div class="finale-locket">💖</div>
+        <div class="finale-message-box">
+            <p class="finale-text">
+                This little website is just a small piece of how much you mean to me. Have the happiest birthday ever... ❤️✨
+            </p>
+            <div class="finale-subtext">Always here for you, now and forever. 🌙✨</div>
+        </div>
+    </div>
+</div>
+     
+      
+<script>
+
+
+/* =====================================================
+   1. PASSWORD
+===================================================== */
+
+const CORRECT_PASSWORD = "123456";
+
+
+/* =====================================================
+   2. MAIN ELEMENTS
+===================================================== */
+
+const passwordScreen = document.getElementById("passwordScene");
+const wrongScreen = document.getElementById("errorScene");
+const successScreen = document.getElementById("successScene");
+const passwordInput = document.getElementById("password");
+
+/* =====================================================
+   3. CHECK PASSWORD
+===================================================== */
+
+function checkPassword() {
+
+    const enteredPassword = passwordInput.value.trim();
+
+    if (enteredPassword === "") {
+
+        passwordInput.style.animation = "shake .4s";
+
+        setTimeout(() => {
+            passwordInput.style.animation = "";
+        }, 400);
+
+        return;
+    }
+
+
+    /* WRONG PASSWORD */
+
+    if (enteredPassword !== CORRECT_PASSWORD) {
+
+        passwordScreen.classList.add("hidden");
+        wrongScreen.classList.remove("hidden");
+        
+        setTimeout(() => {
+            wrongScreen.classList.add("show");
+        }, 50);
+
+        passwordInput.value = "";
+
+    }
+
+
+    /* CORRECT PASSWORD */
+
+    else {
+
+        passwordScreen.classList.add("hidden");
+
+        setTimeout(() => {
+            successScreen.classList.remove("hidden");
+        }, 600);
+
+    }
+}
+
+
+/* =====================================================
+   4. TRY AGAIN
+===================================================== */
+
+function tryAgain() {
+
+    wrongScreen.classList.remove("show");
+
+    setTimeout(() => {
+        wrongScreen.classList.add("hidden");
+        passwordScreen.classList.remove("hidden");
+        passwordInput.focus();
+    }, 300);
+
+}
+
+
+/* =====================================================
+   4. TRY AGAIN
+===================================================== */
+
+function tryAgain() {
+
+    wrongScreen.classList.add("hidden");
+
+    setTimeout(() => {
+
+        passwordScreen.classList.remove("hidden");
+
+        passwordInput.focus();
+
+    }, 500);
+
+}
+
+
+/* =====================================================
+   5. OPEN YOUR SURPRISE
+      SUCCESS SCREEN → SCENE 2
+===================================================== */
+
+function openNextScene() {
+    successScreen.classList.add("hidden");
+    setTimeout(() => {
+        const scene2 = document.getElementById("scene2");
+        scene2.classList.remove("hidden");
+        startScene2();
+    }, 700);
+}
+
+
+/* =====================================================
+   6. SCENE 2 STORY
+===================================================== */
+
+function startScene2() {
+
+    const text = document.getElementById("scene2Text");
+
+    const button = document.getElementById("scene2Continue");
+
+
+    const messages = [
+
+        {
+            text: "Wait…",
+            className: "scene2-wait",
+            time: 0
+        },
+
+        {
+            text: "You actually made it here. ♡",
+            className: "scene2-main",
+            time: 2500
+        },
+
+        {
+            text: "So I guess… you really were curious.",
+            className: "scene2-small",
+            time: 5500
+        },
+
+        {
+            text: "But honestly…",
+            className: "scene2-small",
+            time: 8500
+        },
+
+        {
+            text: "I was hoping you'd come. ♡",
+            className: "scene2-special",
+            time: 11000
+        },
+
+        {
+            text: "Because this isn't just a website…",
+            className: "scene2-small",
+            time: 14500
+        },
+
+        {
+            text: "It's a little world I made for you. ♡",
+            className: "scene2-special",
+            time: 18000
+        },
+
+        {
+            text: "And there's only one person…",
+            className: "scene2-small",
+            time: 22000
+        },
+
+        {
+            text: "BUNNY ♡",
+            className: "scene2-name",
+            time: 25500
+        },
+
+        {
+            text: "Yes… you.",
+            className: "scene2-yes",
+            time: 29000
+        },
+
+        {
+            text: "I wanted you to have something…",
+            className: "scene2-small",
+            time: 32500
+        },
+
+        {
+            text: "…that you could keep.",
+            className: "scene2-small",
+            time: 35500
+        },
+
+        {
+            text: "Something made with a little extra love. ♡",
+            className: "scene2-special",
+            time: 38500
+        }
+
+    ];
+
+
+    /* First message */
+
+    text.className =
+        "scene2-text " +
+        messages[0].className;
+
+    setTimeout(() => {
+        text.classList.add("show");
+    }, 300);
+
+
+    /* Other messages */
+
+    messages.slice(1).forEach(message => {
+
+        setTimeout(() => {
+
+            text.classList.remove("show");
+
+
+            setTimeout(() => {
+
+                text.innerHTML = message.text;
+
+                text.className =
+                    "scene2-text " +
+                    message.className;
+
+                text.classList.add("show");
+
+            }, 600);
+
+        }, message.time);
+
+    });
+
+
+    /* Continue button */
+
+    setTimeout(() => {
+
+        button.classList.add("show");
+
+    }, 43000);
+
+}
+
+
+/* =====================================================
+   7. SCENE 2 → SCENE 3
+===================================================== */
+
+function openScene3() {
+    const scene2 = document.getElementById("scene2");
+    scene2.classList.add("hidden");
+    setTimeout(() => {
+        const scene3 = document.getElementById("scene3");
+        scene3.classList.remove("hidden");
+    }, 700);
+}
+
+
+/* =====================================================
+   8. BALLOON POP LOGIC (SCENE 3)
+===================================================== */
+
+let balloonsLeft = 8;
+
+function popBalloon(balloon) {
+    if (balloon.classList.contains("pop")) {
+        return;
+    }
+
+    balloon.classList.add("pop");
+    balloonsLeft--;
+
+    const counter = document.getElementById("balloonCounter");
+    const nextBtn = document.getElementById("balloonNext");
+
+    if (balloonsLeft > 0) {
+        counter.innerHTML = balloonsLeft + " little surprises left ♡";
+    } else {
+        counter.innerHTML = "You popped them all… ♡";
+        setTimeout(() => {
+            nextBtn.classList.add("show");
+        }, 500);
+    }
+}
+
+
+/* =====================================================
+   9. SCENE 3 → SCENE 4
+===================================================== */
+
+function openScene4() {
+    const scene3 = document.getElementById('scene-3');
+    if (scene3) scene3.classList.add("hidden");
+
+    setTimeout(() => {
+        // Alert ki jagah yeh line laga dein taake Scene 4 show ho jaye:
+        const scene4 = document.getElementById('scene-4');
+        if (scene4) scene4.classList.add('active-scene');
+    }, 700);
+}
+
+
+
+/* =====================================================
+   10. ENTER KEY
+===================================================== */
+
+passwordInput.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+
+            checkPassword();
+
+        }
+
+    }
+);
+
+/* =====================================================
+   11. ONLY NUMBERS
+===================================================== */
+
+passwordInput.ведите = passwordInput.addEventListener(
+    "input",
+    function() {
+
+        this.value =
+            this.value.replace(
+                /[^0-9]/g,
+                ""
+            );
+
+    }
+);
+
+
+/* =====================================================
+   12. SHAKE ANIMATION
+===================================================== */
+
+const shakeStyle =
+    document.createElement("style");
+
+
+shakeStyle.innerHTML = `
+
+@keyframes shake {
+
+    0%,100% {
+        transform:
+            translateX(0);
+    }
+
+    20% {
+        transform:
+            translateX(-8px);
+    }
+
+    40% {
+        transform:
+            translateX(8px);
+    }
+
+    60% {
+        transform:
+            translateX(-6px);
+    }
+
+    80% {
+        transform:
+            translateX(6px);
+    }
+
+}
+
+`;
+
+
+document.head.appendChild(
+    shakeStyle
+);
+      
+      // Scene 4 Dynamic Background Stars & Candle Blow Interaction
+document.addEventListener("DOMContentLoaded", () => {
+    const canvas = document.getElementById("birthday-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    // Golden & Pink Glowing Particles
+    const particles = [];
+    for (let i = 0; i < 40; i++) {
+        particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 2 + 1,
+            color: Math.random() > 0.5 ? "#ffd700" : "#ffb6c1",
+            speedY: (Math.random() * 0.5 + 0.2) * -1,
+            alpha: Math.random()
+        });
+    }
+
+    function animateBackground() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+            p.y += p.speedY;
+            if (p.y < 0) p.y = height;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = Math.abs(Math.sin(Date.now() * 0.002 + p.alpha));
+            ctx.fill();
+        });
+        requestAnimationFrame(animateBackground);
+    }
+    animateBackground();
+
+    // Candle Blow Interaction Logic
+    const blowBtn = document.getElementById("blow-btn");
+    const flames = document.querySelectorAll(".flame");
+    const blowText = document.getElementById("blow-text");
+    const cakeWrapper = document.getElementById("cake-wrapper");
+
+    let candlesBlown = false;
+
+    function extinguishCandles() {
+        if (candlesBlown) return;
+        candlesBlown = true;
+
+        // Flames fade out
+        flames.forEach(flame => {
+            flame.style.transition = "all 0.5s ease";
+            flame.style.transform = "scale(0)";
+            flame.style.opacity = "0";
+        });
+
+        // Update Text & Trigger Celebration Effects
+        setTimeout(() => {
+            blowText.innerHTML = "💗 Happy Birthday 💗";
+            blowText.style.animation = "none";
+            blowText.style.transform = "scale(1.1)";
+            blowText.style.color = "#ffd700";
+            blowText.style.textShadow = "0 0 20px #ffd700";
+            
+            // Cake bright glow effect
+            cakeWrapper.style.filter = "drop-shadow(0 0 25px rgba(255, 215, 0, 0.8))";
+            
+            // Add temporary extra burst particles
+            for(let i=0; i<20; i++) {
+                particles.push({
+                    x: width / 2 + (Math.random() * 100 - 50),
+                    y: height / 2 + (Math.random() * 50 - 25),
+                    radius: Math.random() * 3 + 2,
+                    color: "#fff",
+                    speedY: Math.random() * -2 - 1,
+                    alpha: 1
+                });
+            }
+        }, 500);
+    }
+
+    // Trigger via hidden button click (Aap ise mic/audio input ke sath bhi link kar sakte hain agar chhein)
+    if (blowBtn) {
+        blowBtn.addEventListener("click", extinguishCandles);
+    }
+    
+    // Optional: Agar screen par tap/click karne se bhi candles bujh jayein
+    const scene4 = document.getElementById("scene-4");
+    if(scene4) {
+        scene4.addEventListener("click", (e) => {
+            if(e.target !== blowBtn) {
+                extinguishCandles();
+            }
+        });
+    }
+});
+
+    // --- Scene 4: Touch Cake to Blow Candles & Hide Flames ---
+document.addEventListener("click", function(e) {
+    if (e.target.closest('#scene-4') && (e.target.closest('.luxury-cake') || e.target.closest('.cake-wrapper') || e.target.closest('.flame') || e.target.closest('.candle'))) {
+        
+        const flames = document.querySelectorAll("#scene-4 .flame");
+        const blowText = document.getElementById("blow-text");
+        const bdayTitle = document.getElementById("bday-title");
+        const continueBtn = document.getElementById("continue-btn");
+        const cakeWrapper = document.getElementById("cake-wrapper");
+
+        // 1. Flames ko FORAN bujha kar gayab kar dein
+        flames.forEach(flame => {
+            flame.style.opacity = "0";
+            flame.style.visibility = "hidden";
+            flame.style.transform = "scale(0)";
+            flame.style.transition = "all 0.3s ease-out";
+        });
+
+        // 2. Instruction text ko hata dein
+        if (blowText) {
+            blowText.style.display = "none";
+        }
+
+        // 3. Sirf ek pyara sa "Happy Birthday" show karein
+        if (bdayTitle) {
+            bdayTitle.innerHTML = "✨ Happy Birthday ✨";
+            bdayTitle.style.color = "#ffd700";
+            bdayTitle.style.textShadow = "0 0 20px #ffd700";
+            bdayTitle.style.fontSize = "26px";
+            bdayTitle.style.marginBottom = "15px";
+        }
+
+        // 4. Cake ka glow aur khoobsurat kar dein
+        if (cakeWrapper) {
+            cakeWrapper.style.filter = "drop-shadow(0 0 25px rgba(255, 215, 0, 0.9))";
+        }
+
+        // 5. Continue button ko show kar dein
+        if (continueBtn) {
+            continueBtn.style.display = "inline-block";
+        }
+    }
+});
+
+      // --- Scene 5 Logic: Bunnies & Gift Interaction ---
+
+// 1. Scene 4 ke Continue button par click hone par Scene 5 khulne ka code
+document.addEventListener("click", function(e) {
+    if (e.target && e.target.id === "continue-btn") {
+        const scene4 = document.getElementById("scene-4");
+        const scene5 = document.getElementById("scene-5");
+
+        if (scene4) scene4.classList.remove("active-scene");
+        if (scene5) scene5.classList.add("active-scene");
+    }
+});
+
+// 2. Gift Box Tap & Open Logic
+document.addEventListener("click", function(e) {
+    if (e.target && (e.target.id === "gift-box" || e.target.closest("#gift-box"))) {
+        const giftBox = document.getElementById("gift-box");
+        const bunnyHint = document.getElementById("bunny-instruction");
+        const continueBtn = document.getElementById("scene5-continue-btn");
+        const bunnyTitle = document.querySelector(".bunny-title");
+
+        // Pehle gift ko shake karwayein
+        giftBox.classList.add("shake-gift");
+
+        setTimeout(() => {
+            // 0.5 seconds baad gift open ho jaye
+            giftBox.innerHTML = "💖✨";
+            giftBox.style.transform = "scale(1.3)";
+            giftBox.classList.remove("glow-shimmer", "shake-gift");
+
+            // Text change kar dein
+            if (bunnyTitle) {
+                bunnyTitle.innerHTML = "Sending you the biggest birthday hug and endless love! 🥰";
+            }
+            if (bunnyHint) {
+                bunnyHint.innerHTML = "A magical year ahead filled with love! ✨";
+                bunnyHint.style.color = "#ffd700";
+            }
+
+            // Next scene par jaane ka Continue button show kar dein
+            if (continueBtn) {
+                continueBtn.style.display = "inline-block";
+            }
+        }, 500);
+    }
+});
+
+      // --- Scene 6 Logic: Envelope, Fairies & Typewriter Message ---
+
+// 1. Scene 5 ke Continue button par click hone par Scene 6 khulne ka code
+document.addEventListener("click", function(e) {
+    if (e.target && e.target.id === "scene5-continue-btn") {
+        const scene5 = document.getElementById("scene-5");
+        const scene6 = document.getElementById("scene-6");
+
+        if (scene5) scene5.classList.remove("active-scene");
+        if (scene6) scene6.classList.add("active-scene");
+    }
+});
+
+// 2. Envelope Tap & Typewriter Effect Logic
+document.addEventListener("click", function(e) {
+    if (e.target && (e.target.id === "envelope-box" || e.target.closest("#envelope-box"))) {
+        const envelopeBox = document.getElementById("envelope-box");
+        const magicalLetter = document.getElementById("magical-letter");
+        const typewriterContainer = document.getElementById("typewriter-text");
+        const scene6ContinueBtn = document.getElementById("scene6-continue-btn");
+
+        // Envelope ko chupana aur letter ko show karna
+        if (envelopeBox) envelopeBox.style.display = "none";
+        if (magicalLetter) magicalLetter.style.display = "block";
+
+        // Aapka poora emotional birthday message
+        const message = `Happy Birthday, My Special Girl ❤️🎂
+
+Happy Birthday to the girl who somehow became one of the most beautiful parts of my life. ❤️✨
+
+I don't know if words can ever properly explain what you mean to me, but today I just want you to know how incredibly special you are. 🥺💗
+
+Your smile has a way of making everything feel a little better, and your presence brings a kind of peace that I can't really describe. 🌸❤️ I'm genuinely grateful that I got to know you, to hear your voice, to share little moments with you, and to have you somewhere in my life. 🫶🏻
+
+On your birthday, I don't just wish you happiness for today… I wish you a life filled with reasons to smile every single day. ✨ May every dream you've quietly wished for come true. May you always be surrounded by people who truly value your heart, protect your smile, and never make you feel like you're not enough. 🤍🌷
+
+And selfishly, I hope I get to be one of those people. ❤️
+
+I hope you never forget how beautiful you are—not just because of your face, but because of the heart you have. 🥹💞 There's something about you that makes you different, something I can't put into words even when I try.
+
+So today, I just want to say…
+
+Happy Birthday, beautiful. 🎂❤️
+
+Keep smiling that beautiful smile. 🌸
+Keep being the amazing girl you are. 🫶🏻
+And please always remember that somewhere, there's a boy who genuinely wishes the best for you and feels lucky just knowing you. ❤️🥺
+
+May this new year of your life bring you endless happiness, beautiful memories, success, peace, and maybe… a little more of us. 🙈❤️✨
+
+Happy Birthday once again, my special girl. 🎂🌹❤️
+
+I hope your day is as beautiful and unforgettable as you are. 🥹💗✨`;
+
+        let i = 0;
+        const speed = 25; // Typewriter speed (jitni kam value hogi, utni tezi se likhega)
+
+        function typeWriter() {
+            if (i < message.length) {
+                typewriterContainer.innerHTML += message.charAt(i);
+                i++;
+                
+                // Auto scroll letter paper as text grows
+                const letterPaper = document.querySelector(".letter-paper");
+                if (letterPaper) {
+                    letterPaper.scrollTop = letterPaper.scrollHeight;
+                }
+                
+                setTimeout(typeWriter, speed);
+            } else {
+                // Jab poora message type ho jaye toh Continue button show kar dein
+                if (scene6ContinueBtn) {
+                    scene6ContinueBtn.style.display = "inline-block";
+                }
+            }
+        }
+
+        // Typewriter start karein
+        typeWriter();
+    }
+});
+
+// --- Scene 7 Logic: Cinematic Memories (6 Photos) ---
+
+document.addEventListener("click", function(e) {
+    if (e.target && e.target.id === "scene6-continue-btn") {
+        document.getElementById("scene-6").classList.remove("active-scene");
+        document.getElementById("scene-7").classList.add("active-scene");
+        startMemorySequence(); 
+    }
+});
+
+function startMemorySequence() {
+    const memoryDisplay = document.getElementById("memory-display");
+    const continueBtn = document.getElementById("scene7-continue-btn");
+
+    // Yahan apni 6 photos aur unke captions likhein
+    const memories = [
+        { src: "photo1.jpg", caption: "A beautiful girl... ❤️" },
+        { src: "photo2.jpg", caption: "One of those memories... ✨" },
+        { src: "photo3.jpg", caption: "And this one will always be special. 💕" },
+        { src: "photo4.jpg", caption: "Forever grateful for you. 🌸" },
+        { src: "photo5.jpg", caption: "Such a cute day... 🧸" },
+        { src: "photo6.jpg", caption: "Unforgettable times with you. 💫" }
+    ];
+
+    let index = 0;
+
+    function showNextMemory() {
+        if (index < memories.length) {
+            memoryDisplay.innerHTML = ''; 
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'memory-wrapper';
+            
+            const img = document.createElement('img');
+            img.src = memories[index].src;
+            img.className = 'memory-photo';
+            
+            const caption = document.createElement('p');
+            caption.className = 'memory-caption';
+            caption.innerText = memories[index].caption;
+
+            wrapper.appendChild(img);
+            wrapper.appendChild(caption);
+            memoryDisplay.appendChild(wrapper);
+
+            // Entry Animation
+            setTimeout(() => {
+                wrapper.style.opacity = 1;
+                img.style.transform = 'scale(1)';
+            }, 100);
+
+            // Exit Animation
+            setTimeout(() => {
+                wrapper.style.opacity = 0;
+                img.style.transform = 'scale(0.8)';
+                index++;
+                setTimeout(showNextMemory, 1200); 
+            }, 3000); 
+
+        } else {
+            // Jab saari 6 photos khatam ho jayengi, tab Continue button aayega
+            continueBtn.style.display = "block";
+        }
+    }
+
+    showNextMemory();
+}
+
+// --- Scene 8 Logic: Grand Finale Transition ---
+
+// Jab Scene 7 ki aakhri photo khatam ho aur Continue button aaye, ya direct transition ke liye:
+document.addEventListener("click", function(e) {
+    if (e.target && e.target.id === "scene7-continue-btn") {
+        document.getElementById("scene-7").classList.remove("active-scene");
+        const scene8 = document.getElementById("scene-8");
+        if (scene8) {
+            scene8.classList.add("active-scene");
+        }
+    }
+});
+
+      
+</script>
+
+
+</body>
+</html>
+      
+      
